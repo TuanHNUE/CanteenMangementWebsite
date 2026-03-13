@@ -1,0 +1,375 @@
+// UomManagement Page Styles
+
+.uom-management {
+    padding: 24px;
+}
+
+// Header Section
+.uom-management__header {
+    margin-bottom: 24px;
+}
+
+.uom-management__title {
+    h1 {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 28px;
+        font-weight: 700;
+        color: #111827;
+        margin: 0 0 8px 0;
+
+        i {
+            font-size: 32px;
+            color: #f59e0b;
+        }
+    }
+
+    p {
+        font-size: 14px;
+        color: #6b7280;
+        margin: 0;
+    }
+}
+
+// Loading & Error States
+.uom-management__loading,
+.uom-management__error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+    gap: 16px;
+
+    i {
+        font-size: 48px;
+        color: #9ca3af;
+    }
+}
+
+.uom-management__loading span {
+    font-size: 16px;
+    color: #6b7280;
+}
+
+.uom-management__error {
+    h3 {
+        font-size: 18px;
+        color: #111827;
+        margin: 0;
+    }
+
+    p {
+        font-size: 14px;
+        color: #6b7280;
+        margin: 0;
+    }
+}
+
+// Create Section
+.uom-management__create {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.uom-management__create-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0 0 16px 0;
+
+    i {
+        font-size: 20px;
+        color: #3b82f6;
+    }
+}
+
+.uom-management__form-row {
+    display: grid;
+    grid-template-columns: 200px 1fr auto auto;
+    gap: 16px;
+    align-items: start;
+}
+
+// List Section
+.uom-management__list {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.uom-management__list-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+    margin: 0 0 16px 0;
+}
+
+.uom-management__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+    color: #9ca3af;
+
+    i {
+        font-size: 48px;
+        margin-bottom: 12px;
+    }
+
+    p {
+        font-size: 14px;
+        color: #6b7280;
+        margin: 0;
+    }
+}
+
+// UOM Grid
+.uoms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.uom-card {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    transition: all 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+
+    &:hover {
+        background: #f3f4f6;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+}
+
+.uom-card__content {
+    flex: 1;
+    min-width: 0;
+}
+
+.uom-card__code {
+    font-size: 16px;
+    font-weight: 700;
+    color: #3b82f6;
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+    word-break: break-word;
+}
+
+.uom-card__name {
+    font-size: 14px;
+    color: #6b7280;
+    word-break: break-word;
+}
+
+.uom-card__actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+// UOM Action Buttons
+.uom-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 6px;
+    background: white;
+    color: #6b7280;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 16px;
+
+    &:hover {
+        transform: translateY(-1px);
+    }
+
+    &--edit {
+        border: 1px solid #d1d5db;
+
+        &:hover {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+    }
+
+    &--delete {
+        border: 1px solid #fecaca;
+        color: #dc2626;
+
+        &:hover {
+            background: #dc2626;
+            color: white;
+            border-color: #dc2626;
+        }
+    }
+}
+
+// Form Fields
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    label {
+        font-size: 13px;
+        font-weight: 500;
+        color: #374151;
+    }
+
+    input,
+    select,
+    textarea {
+        padding: 10px 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 14px;
+        color: #111827;
+        background: white;
+        transition: all 0.2s;
+
+        &:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        &.error {
+            border-color: #ef4444;
+        }
+
+        &:disabled {
+            background: #f3f4f6;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+    }
+}
+
+.form-field__error {
+    font-size: 12px;
+    color: #ef4444;
+    margin-top: -2px;
+}
+
+.form-error-message {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    color: #dc2626;
+    font-size: 14px;
+    margin-top: 12px;
+
+    i {
+        font-size: 18px;
+    }
+}
+
+// Buttons
+.btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+
+    i {
+        font-size: 16px;
+    }
+
+    &--primary {
+        background: #3b82f6;
+        color: white;
+
+        &:hover:not(:disabled) {
+            background: #2563eb;
+        }
+
+        &:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    }
+
+    &--secondary {
+        background: white;
+        color: #6b7280;
+        border: 1px solid #d1d5db;
+
+        &:hover:not(:disabled) {
+            background: #f3f4f6;
+            border-color: #9ca3af;
+        }
+
+        &:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    }
+}
+
+// Animations
+.ri-spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+// Responsive
+@media (max-width: 768px) {
+    .uom-management__form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .uoms-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    }
+}

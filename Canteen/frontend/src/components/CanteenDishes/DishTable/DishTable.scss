@@ -1,0 +1,74 @@
+.dish-table {
+    .dish-card {
+        transition: all 0.3s ease;
+        border: none;
+
+        &:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15) !important;
+        }
+
+        .dish-icon-header {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+
+            &.bg-gradient-primary {
+                background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            }
+
+            &.bg-gradient-secondary {
+                background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            }
+        }
+
+        .dish-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .category-badge,
+        .type-badge {
+            font-size: 0.75rem;
+            padding: 0.35rem 0.65rem;
+        }
+
+        .ingredient-list {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 0;
+
+            li {
+                padding: 0.2rem 0;
+                color: #6b7280;
+
+                &:before {
+                    content: "• ";
+                    color: #10b981;
+                    font-weight: bold;
+                    margin-right: 0.5rem;
+                }
+            }
+        }
+
+        .recipe-preview {
+            border-left: 3px solid #6366f1;
+        }
+
+        .price-section {
+            background: #f9fafb;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid #10b981;
+        }
+    }
+
+    .empty-state {
+        background: #f9fafb;
+        border-radius: 12px;
+        border: 2px dashed #d1d5db;
+    }
+}

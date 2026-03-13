@@ -1,0 +1,132 @@
+.weekly-menu-view {
+    .week-navigation {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: white;
+        padding: 0.5rem 1rem;
+        border-radius: 12px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+
+        .week-title {
+            h4 {
+                font-weight: 700;
+                color: #1f2937;
+            }
+        }
+    }
+
+    .week-list {
+        .day-row-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+            overflow: hidden;
+            border-left: 5px solid transparent; // Indicator line
+
+            &.has-menu {
+                border-left-color: #10b981;
+            }
+
+            &.empty {
+                border-left-color: #e5e7eb;
+                background: #ffffff;
+                opacity: 0.9;
+
+                .date-wrapper {
+                    color: #9ca3af;
+
+                    .date-num {
+                        color: #9ca3af !important;
+                    }
+                }
+            }
+
+            &.today {
+                box-shadow: 0 0 0 2px #3b82f6;
+                transform: scale(1.005);
+                z-index: 2;
+            }
+
+            .date-col {
+                background-color: #f8fafc;
+                border-right: 1px solid #f1f5f9;
+            }
+
+            .date-wrapper {
+                .day-name {
+                    font-weight: 600;
+                    color: #64748b;
+                    text-transform: uppercase;
+                    font-size: 0.85rem;
+                    margin-bottom: 0.25rem;
+                }
+
+                .date-num {
+                    color: #1e293b;
+                    line-height: 1;
+                }
+            }
+
+            .menu-col {
+                .menu-section {
+                    .dish-list {
+                        .dish-item {
+                            padding: 2px 0;
+                            font-size: 0.95rem;
+                            color: #334155;
+                            border-bottom: 1px dashed #f1f5f9;
+
+                            &:last-child {
+                                border-bottom: none;
+                            }
+                        }
+                    }
+                }
+
+                .border-end-md {
+                    @media (min-width: 768px) {
+                        border-right: 1px solid #e2e8f0;
+                    }
+                }
+            }
+
+            .stats-col {
+                background-color: #f8fafc;
+            }
+
+            .border-dashed {
+                border-style: dashed !important;
+            }
+        }
+    }
+
+    // Mobile Tweaks
+    @media (max-width: 767px) {
+        .day-row-card {
+            .date-col {
+                border-right: none;
+                border-bottom: 1px solid #f1f5f9;
+
+                .date-wrapper {
+                    padding: 0.75rem !important;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+
+                    .date-num {
+                        font-size: 1.5rem; 
+                    }
+                }
+            }
+        }
+    }
+
+    .btn.rounded-circle {
+        &:hover {
+            transform: translateY(-2px);
+            background-color: #f1f5f9;
+        }
+    }
+}

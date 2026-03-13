@@ -1,0 +1,152 @@
+
+
+.canteen-inventory-page {
+    .stats-container {
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+            &:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+            }
+        }
+    }
+    .filter-container {
+
+        .form-control,
+        .form-select,
+        .btn {
+            box-shadow: none !important;
+
+            &:focus {
+                border-color: #556ee6; // Primary color
+            }
+        }
+    }
+
+    @media (max-width: 768px) {
+        .table-responsive {
+            border: none !important;
+            box-shadow: none !important;
+            background: transparent !important;
+
+            table {
+                display: block;
+
+                thead {
+                    display: none; 
+                }
+
+                tbody {
+                    display: block;
+
+                    tr {
+                        display: block;
+                        background: #fff;
+                        border-radius: 16px;
+                        margin-bottom: 1rem;
+                        padding: 1.25rem;
+                        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+                        position: relative;
+
+                        td {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                            padding: 0.5rem 0;
+                            border: none;
+                            text-align: right;
+
+                            &::before {
+                                content: attr(data-label);
+                                float: left;
+                                font-weight: 600;
+                                color: #495057;
+                                font-size: 0.85rem;
+                                margin-right: 1rem;
+                            }
+
+                            &:first-child {
+                                justify-content: flex-start;
+                                font-size: 1.1rem;
+                                border-bottom: 1px solid #eff2f7;
+                                padding-bottom: 1rem;
+                                margin-bottom: 0.5rem;
+
+                                &::before {
+                                    display: none;
+                                }
+                            }
+
+                            &:last-child {
+                                justify-content: flex-end;
+                                margin-top: 0.5rem;
+                                padding-top: 1rem;
+                                border-top: 1px solid #eff2f7;
+
+                                &::before {
+                                    display: none;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .warehouse-stock-modal {
+        .modal-body {
+            padding: 1rem 0.5rem;
+        }
+
+        .table-responsive {
+            border: none !important;
+            box-shadow: none !important;
+
+            table.stock-table {
+                display: block;
+
+                thead {
+                    display: none;
+                }
+
+                tbody {
+                    display: block;
+
+                    tr {
+                        display: block;
+                        background: #f8f9fa;
+                        border-radius: 12px;
+                        margin-bottom: 0.75rem;
+                        padding: 1rem;
+                        border: 1px solid #eff2f7;
+
+                        td {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                            padding: 0.5rem 0;
+                            border: none;
+                            text-align: right;
+
+                            &::before {
+                                content: attr(data-label);
+                                float: left;
+                                font-weight: 600;
+                                color: #495057;
+                                font-size: 0.85rem;
+                            }
+
+                            &:last-child {
+                                border-bottom: none;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

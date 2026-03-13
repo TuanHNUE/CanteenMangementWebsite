@@ -1,0 +1,340 @@
+.fleet-view {
+    padding: 0.5rem 0;
+}
+
+.fleet-stats {
+    .fleet-stat-card {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 1.25rem;
+        border-radius: 0.75rem;
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .stat-body {
+            .stat-value {
+                font-size: 1.75rem;
+                font-weight: 900;
+                line-height: 1;
+            }
+
+            .stat-label {
+                font-size: 0.75rem;
+                font-weight: 600;
+                color: #64748b;
+                margin-top: 0.2rem;
+            }
+        }
+
+        &.stat-total {
+            border-left: 4px solid #6366f1;
+
+            .stat-icon {
+                color: #6366f1;
+            }
+
+            .stat-value {
+                color: #6366f1;
+            }
+        }
+
+        &.stat-available {
+            border-left: 4px solid #22c55e;
+
+            .stat-icon {
+                color: #22c55e;
+            }
+
+            .stat-value {
+                color: #22c55e;
+            }
+        }
+
+        &.stat-on-trip {
+            border-left: 4px solid #3b82f6;
+
+            .stat-icon {
+                color: #3b82f6;
+            }
+
+            .stat-value {
+                color: #3b82f6;
+            }
+        }
+
+        &.stat-maintenance {
+            border-left: 4px solid #f59e0b;
+
+            .stat-icon {
+                color: #f59e0b;
+            }
+
+            .stat-value {
+                color: #f59e0b;
+            }
+        }
+    }
+}
+
+.fleet-toolbar {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.625rem;
+    align-items: center;
+
+    .toolbar-search {
+        position: relative;
+        flex: 1 1 auto;
+        min-width: 180px;
+
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 1rem;
+            pointer-events: none;
+        }
+
+        .search-input {
+            padding-left: 2.25rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            width: 100%;
+
+            &:focus {
+                border-color: #3b82f6;
+                box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+            }
+        }
+    }
+
+    .toolbar-filters {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-shrink: 0;
+
+        .form-select {
+            width: auto;
+            min-width: 140px;
+            font-size: 0.8125rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.5rem;
+
+            &:focus {
+                border-color: #3b82f6;
+                box-shadow: none;
+            }
+        }
+
+        .result-count {
+            font-size: 0.8125rem;
+            color: #64748b;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+    }
+}
+
+.fleet-empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #94a3b8;
+
+    i {
+        font-size: 3.5rem;
+        display: block;
+        margin-bottom: 0.75rem;
+    }
+
+    p {
+        font-size: 0.9375rem;
+        font-weight: 600;
+        margin: 0;
+    }
+}
+
+.fleet-table-wrapper {
+    overflow-x: auto;
+    border-radius: 0.75rem;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+
+    &::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: #f1f5f9;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 3px;
+    }
+}
+
+.fleet-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+
+    thead tr {
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        border-bottom: 2px solid #e2e8f0;
+
+        th {
+            padding: 0.85rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #475569;
+            white-space: nowrap;
+        }
+    }
+
+    tbody {
+        tr.vehicle-row {
+            border-bottom: 1px solid #f1f5f9;
+            transition: background 0.12s ease;
+
+            &:hover {
+                background: #f8fafc;
+            }
+
+            &:last-child {
+                border-bottom: none;
+            }
+
+            &.status-available {
+                border-left: 3px solid #22c55e;
+            }
+
+            &.status-on_trip {
+                border-left: 3px solid #3b82f6;
+            }
+
+            &.status-maintenance {
+                border-left: 3px solid #f59e0b;
+            }
+
+            &.status-unavailable {
+                border-left: 3px solid #94a3b8;
+                opacity: 0.75;
+            }
+
+            td {
+                padding: 0.75rem 1rem;
+                vertical-align: middle;
+                color: #334155;
+            }
+        }
+    }
+
+    .col-idx {
+        width: 40px;
+        font-size: 0.75rem;
+    }
+
+    .col-code {
+        width: 90px;
+    }
+
+    .col-name {
+        min-width: 140px;
+    }
+
+    .col-plate {
+        width: 120px;
+    }
+
+    .col-type {
+        width: 100px;
+    }
+
+    .col-seats {
+        width: 80px;
+    }
+
+    .col-color {
+        width: 110px;
+    }
+
+    .col-fuel {
+        width: 100px;
+    }
+
+    .col-location {
+        min-width: 140px;
+    }
+
+    .col-status {
+        width: 130px;
+        white-space: nowrap;
+    }
+}
+
+.vehicle-code {
+    font-family: monospace;
+    font-size: 0.8125rem;
+    background: #f1f5f9;
+    padding: 0.15rem 0.4rem;
+    border-radius: 0.25rem;
+    color: #475569;
+}
+
+.vehicle-name {
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.plate-badge {
+    display: inline-block;
+    background: #1e293b;
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.8125rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 0.375rem;
+    letter-spacing: 0.05em;
+}
+
+.color-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+
+    .color-dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        flex-shrink: 0;
+    }
+}
+
+.status-badge {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.6rem;
+    display: inline-flex;
+    align-items: center;
+}

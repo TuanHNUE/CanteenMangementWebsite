@@ -1,0 +1,168 @@
+.canteen-registration-page {
+    .page-title-box {
+        padding-bottom: 24px;
+
+        h4 {
+            font-size: 18px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #556ee6;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+        }
+    }
+
+    .btn-rounded {
+        border-radius: 30px;
+    }
+
+    .btn-add-new {
+        width: 100%;
+
+        @media (min-width: 768px) {
+            width: auto;
+        }
+    }
+}
+
+.registration-stats {
+    .card {
+        border-radius: 12px;
+        border: none;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        overflow: hidden;
+        margin-bottom: 0;
+
+        &:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-body {
+            position: relative;
+            z-index: 1;
+            padding: 1rem 1.25rem;
+        }
+
+        &.bg-primary {
+            background: linear-gradient(135deg, #556ee6 0%, #839bf5 100%) !important;
+        }
+
+        &.bg-success {
+            background: linear-gradient(135deg, #34c38f 0%, #5ed9ad 100%) !important;
+        }
+
+        &.bg-warning {
+            background: linear-gradient(135deg, #f1b44c 0%, #ffd07d 100%) !important;
+        }
+
+        &.bg-info {
+            background: linear-gradient(135deg, #50a5f1 0%, #80c4fc 100%) !important;
+        }
+
+        &.bg-danger {
+            background: linear-gradient(135deg, #f46a6a 0%, #ff8e8e 100%) !important;
+        }
+
+        .stats-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.25rem;
+            opacity: 0.8;
+        }
+
+        .stats-amount {
+            font-size: 1.4rem;
+            line-height: 1.2;
+        }
+
+        .icon-box {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            i {
+                font-size: 20px;
+                line-height: 1;
+            }
+        }
+    }
+}
+
+.registration-list-item {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+    overflow: hidden;
+
+    &:hover {
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        transform: translateY(-2px);
+    }
+
+    .card-body {
+        padding: 0;
+
+        .p-3 {
+            padding: 1.25rem !important;
+        }
+    }
+
+    .avatar-sm {
+        height: 3rem;
+        width: 3rem;
+    }
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    padding: 0;
+    margin: 0 2px;
+}
+
+.action-btn i {
+    font-size: 16px;
+}
+
+.action-btn--view {
+    color: #3b82f6;
+}
+
+.action-btn--view:hover {
+    background: #eff6ff;
+    border-color: #3b82f6;
+}
+
+.action-btn--edit {
+    color: #f59e0b;
+}
+
+.action-btn--edit:hover {
+    background: #fffbeb;
+    border-color: #f59e0b;
+}
+
+.action-btn--delete {
+    color: #ef4444;
+}
+
+.action-btn--delete:hover {
+    background: #fef2f2;
+    border-color: #ef4444;
+}

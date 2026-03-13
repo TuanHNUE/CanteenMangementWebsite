@@ -1,0 +1,79 @@
+.driver-performance-container {
+    animation: fadeIn 0.5s ease-in-out;
+
+    .custom-table {
+        thead {
+            th {
+                font-weight: 600;
+                text-transform: uppercase;
+                font-size: 11px;
+                letter-spacing: 0.5px;
+                color: #495057;
+                padding: 12px 15px;
+                border-top: none;
+            }
+        }
+
+        tbody {
+            tr {
+                transition: all 0.2s ease;
+
+                &:hover {
+                    background-color: rgba(64, 81, 137, 0.03);
+                }
+            }
+
+            td {
+                padding: 15px;
+                font-size: 14px;
+                vertical-align: middle;
+            }
+        }
+    }
+
+    .badge-soft-info {
+        background-color: rgba(41, 156, 219, 0.1);
+        color: #299cdb;
+    }
+
+    .avatar-xs {
+        height: 2rem;
+        width: 2rem;
+    }
+
+    .avatar-title {
+        align-items: center;
+        background-color: #405189;
+        color: #fff;
+        display: flex;
+        font-weight: 500;
+        height: 100%;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .bg-soft-primary {
+        background-color: rgba(64, 81, 137, 0.1);
+    }
+
+    .text-primary {
+        color: #405189 !important;
+    }
+
+    .progress-sm {
+        height: 5px;
+        margin-bottom: 4px;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

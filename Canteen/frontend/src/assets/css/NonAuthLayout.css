@@ -1,0 +1,29 @@
+/* Non-Auth Layout Styles */
+.non-auth-layout {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #5b4fc5 0%, #4a3fb5 100%);
+    padding: 20px;
+}
+
+.non-auth-container {
+    width: 100%;
+    max-width: 450px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 40px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+    .non-auth-layout {
+        padding: 16px;
+    }
+
+    .non-auth-container {
+        padding: 24px;
+    }
+}

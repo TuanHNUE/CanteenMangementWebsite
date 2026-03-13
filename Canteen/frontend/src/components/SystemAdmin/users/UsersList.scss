@@ -1,0 +1,39 @@
+// UsersList.scss
+
+.users-list {
+    .users-table {
+        th {
+            background-color: #f8f9fa;
+            color: #495057;
+            font-weight: 700;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #dee2e6;
+            padding: 1rem 0.75rem;
+        }
+
+        td {
+            padding: 0.875rem 0.75rem;
+            vertical-align: middle;
+            font-size: 0.938rem;
+        }
+
+        tbody tr {
+            transition: background-color 0.2s;
+
+            &:hover {
+                background-color: #f8f9fa;
+            }
+        }
+    }
+
+    .badge-code {
+        background: #e3f2fd;
+        color: #1976d2;
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        font-weight: 600;
+        font-size: 0.813rem;
+    }
+}

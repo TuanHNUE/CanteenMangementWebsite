@@ -1,0 +1,30 @@
+.ingredient-selector {
+  .empty-state {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border: 2px dashed #dee2e6;
+  }
+
+  .ingredient-table {
+    tbody tr {
+      transition: background-color 0.2s ease;
+    }
+
+    tbody tr:hover {
+      background-color: #f8f9fa;
+    }
+
+    input[type="number"],
+    select {
+      &:focus {
+        border-color: #28a745;
+        box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+      }
+    }
+  }
+
+  tfoot {
+    font-weight: 600;
+    background-color: #e9ecef !important;
+  }
+}

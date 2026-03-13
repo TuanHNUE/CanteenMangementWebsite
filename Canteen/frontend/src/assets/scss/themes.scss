@@ -1,0 +1,11 @@
+// Simplified themes.scss for Smart Office
+// Removed Velzon template dependencies to prevent build errors
+
+// Basic utility styles only
+body {
+  * {
+    outline: none;
+  }
+}
+
+// Authentication page styles are now in assets/css/auth.css

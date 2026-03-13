@@ -1,0 +1,141 @@
+.stat-card-admin {
+    border: 1px solid #eef0f4;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+
+    &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .stat-card-body {
+        padding: 14px 16px;
+    }
+
+    .stat-card-body .stat-content {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 12px;
+    }
+
+    .stat-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+
+        i {
+            font-size: 20px;
+            line-height: 1;
+        }
+    }
+
+    .stat-info {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .stat-value {
+        font-size: 22px;
+        font-weight: 800;
+        line-height: 1.1;
+        margin: 0;
+        color: #111827;
+    }
+
+    .stat-label {
+        margin-top: 4px;
+        font-size: 13px;
+        font-weight: 500;
+        color: #6b7280;
+
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    &.stat-card-primary .stat-icon {
+        background-color: rgba(59, 130, 246, 0.12);
+        color: #3b82f6;
+    }
+
+    &.stat-card-success .stat-icon {
+        background-color: rgba(16, 185, 129, 0.12);
+        color: #10b981;
+    }
+
+    &.stat-card-warning .stat-icon {
+        background-color: rgba(245, 158, 11, 0.12);
+        color: #f59e0b;
+    }
+
+    &.stat-card-info .stat-icon {
+        background-color: rgba(236, 72, 153, 0.12);
+        color: #ec4899;
+    }
+
+    &.stat-card-danger .stat-icon {
+        background-color: rgba(239, 68, 68, 0.12);
+        color: #ef4444;
+    }
+
+    @media (max-width: 576px) {
+        .stat-card-body {
+            padding: 12px 14px;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+
+            i {
+                font-size: 18px;
+            }
+        }
+
+        .stat-value {
+            font-size: 20px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+        }
+    }
+}
+
+.stat-card-admin {
+    .stat-card-body {
+        display: block !important;
+    }
+
+    .stat-card-body>.stat-content {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        text-align: left !important;
+        gap: 12px !important;
+    }
+
+    .stat-card-body>.stat-content>.stat-icon {
+        position: static !important;
+        top: auto !important;
+        right: auto !important;
+        left: auto !important;
+        bottom: auto !important;
+
+        margin: 0 !important;
+        align-self: center !important;
+    }
+
+    .stat-card-body>.stat-content>.stat-info {
+        text-align: left !important;
+        margin: 0 !important;
+    }
+}

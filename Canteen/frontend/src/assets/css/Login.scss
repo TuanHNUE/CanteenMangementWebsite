@@ -1,0 +1,11 @@
+// Header.scss
+@import "../assets/scss/config/variables"; // Import biến để dùng chung màu
+
+#page-topbar {
+    background-color: $header-bg; // Dùng biến thay vì mã màu cứng #fff
+    border-bottom: 1px solid $border-color;
+
+    .app-title {
+        color: $primary; // Dùng màu chủ đạo của hệ thống
+    }
+}

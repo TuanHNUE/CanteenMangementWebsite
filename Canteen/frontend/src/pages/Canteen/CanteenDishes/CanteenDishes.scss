@@ -1,0 +1,272 @@
+
+.canteen-dishes-page {
+    min-height: 100vh;
+    background: #f9fafb;
+
+    .page-header {
+        margin-bottom: 1.5rem;
+
+        .page-title {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #1f2937;
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+
+            i {
+                margin-right: 0.5rem;
+                color: #6366f1;
+            }
+        }
+    }
+
+    .notification-alert {
+        position: fixed;
+        bottom: 1.5rem;
+        right: 1.5rem;
+        z-index: 1050;
+        min-width: 320px; 
+        padding: 1rem 1.5rem; 
+        animation: slideInRight 0.4s ease forwards;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        border-radius: 0.75rem;
+        font-size: 1rem;
+        font-weight: 600;
+        border: none;
+        display: flex;
+        align-items: center;
+
+        i {
+            font-size: 1.25rem;
+        }
+
+        &.alert-success {
+            background-color: #10b981; 
+            color: white;
+
+            i {
+                color: white;
+            }
+        }
+
+        &.alert-danger {
+            background-color: #ef4444; 
+            color: white;
+
+            i {
+                color: white;
+            }
+        }
+    }
+
+    .dishes-grid-container {
+        background: white;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .dish-card {
+        border: 1px solid #e5e7eb;
+        border-radius: 0.75rem;
+        overflow: hidden;
+        transition: all 0.2s ease;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+
+        &:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .dish-card-header {
+            height: 10rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+
+            i {
+                font-size: 4rem;
+                opacity: 0.9;
+            }
+        }
+
+        .dish-card-body {
+            padding: 1.25rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+
+            .dish-title {
+                font-size: 1.125rem;
+                font-weight: 700;
+                color: #1f2937;
+                margin: 0;
+                flex: 1;
+            }
+
+            .dish-badge {
+                font-size: 0.75rem;
+                font-weight: 600;
+                padding: 0.25rem 0.75rem;
+                border-radius: 9999px;
+                white-space: nowrap;
+            }
+
+            .section-label {
+                font-size: 0.75rem;
+                font-weight: 600;
+                color: #4b5563;
+                margin-bottom: 0.5rem;
+            }
+
+            .ingredients-list {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                font-size: 0.75rem;
+                color: #6b7280;
+
+                li {
+                    margin-bottom: 0.25rem;
+                }
+            }
+
+            .recipe-box {
+                padding: 0.75rem;
+                background: #f9fafb;
+                border-radius: 0.5rem;
+
+                .recipe-text {
+                    font-size: 0.75rem;
+                    color: #6b7280;
+                    margin: 0;
+                    line-height: 1.4;
+                }
+            }
+
+            .dish-footer {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding-top: 1rem;
+                margin-top: auto;
+                border-top: 1px solid #e5e7eb;
+
+                .dish-price {
+                    font-size: 1.25rem;
+                    font-weight: 700;
+                    color: #10b981;
+                }
+
+                .dish-actions {
+                    display: flex;
+                    gap: 0.5rem;
+
+                    .btn-action {
+                        border: none;
+                        background: none;
+                        cursor: pointer;
+                        padding: 0;
+                        transition: all 0.2s ease;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+
+                        img {
+                            width: 24px;
+                            height: 24px;
+                            object-fit: contain;
+                            display: block;
+                        }
+
+                        &:hover {
+                            transform: scale(1.1);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.badge.bg-purple {
+    background-color: #a855f7 !important;
+    color: white;
+}
+
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .canteen-dishes-page {
+        .page-header {
+            .page-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        .dish-card {
+            .dish-card-header {
+                height: 8rem;
+
+                i {
+                    font-size: 3rem;
+                }
+            }
+
+            .dish-card-body {
+                padding: 1rem;
+
+                .dish-title {
+                    font-size: 1rem;
+                }
+
+                .dish-footer {
+                    .dish-price {
+                        font-size: 1.125rem;
+                    }
+                }
+            }
+        }
+    }
+
+    .d-flex.justify-content-center.align-items-center {
+        .btn-pagination {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            padding: 0;
+            color: #000;
+            border: 2px solid #dee2e6;
+
+            &:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+
+            &:hover:not(:disabled) {
+                background-color: #e9ecef;
+                color: #000;
+            }
+        }
+    }
+}

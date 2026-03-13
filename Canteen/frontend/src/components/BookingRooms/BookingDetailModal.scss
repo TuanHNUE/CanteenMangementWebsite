@@ -1,0 +1,134 @@
+.booking-detail-modal {
+    .modal-content {
+        border-radius: 16px;
+        border: none;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .bdm-header {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        padding: 20px 24px;
+        color: white;
+
+        .bdm-header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            .bdm-title {
+                margin: 0;
+                font-weight: 700;
+                font-size: 1.25rem;
+            }
+
+            .bdm-close {
+                background: rgba(255, 255, 255, 0.2);
+                border: none;
+                color: white;
+                width: 32px;
+                height: 32px;
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.2rem;
+                cursor: pointer;
+                transition: background 0.2s;
+
+                &:hover {
+                    background: rgba(255, 255, 255, 0.3);
+                }
+            }
+        }
+    }
+
+    .bdm-status-banner {
+        padding: 16px 24px;
+        background: #f8f9fa;
+        border-bottom: 1px solid #e9ecef;
+
+        .bdm-status-icon {
+            font-size: 2rem;
+            line-height: 1;
+        }
+
+        .bdm-status-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        .bdm-status-text {
+            font-size: 1.1rem;
+        }
+    }
+
+    .bdm-content {
+        .bdm-booking-title {
+            font-size: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .bdm-info-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+
+            .bdm-info-item {
+                display: flex;
+                align-items: center;
+                padding: 10px 14px;
+                background: #f8f9fa;
+                border-radius: 10px;
+
+                i {
+                    font-size: 1.4rem;
+                    margin-right: 12px;
+                    margin-top: 0;
+                }
+
+                .bdm-info-text {
+                    display: flex;
+                    flex-direction: column;
+
+                    .label {
+                        font-size: 0.8rem;
+                        color: #6c757d;
+                        margin-bottom: 2px;
+                    }
+
+                    .value {
+                        color: #212529;
+                        font-size: 0.95rem;
+                    }
+                }
+            }
+
+            .item-full {
+                grid-column: span 2;
+            }
+        }
+    }
+
+    .bdm-notes {
+        border-color: #dee2e6 !important;
+        margin-top: 1.25rem;
+        padding: 12px !important;
+
+        p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+    }
+
+    .bdm-footer {
+        Button {
+            transition: all 0.2s;
+
+            &:hover {
+                background: #e9ecef !important;
+                transform: translateY(-1px);
+            }
+        }
+    }
+}

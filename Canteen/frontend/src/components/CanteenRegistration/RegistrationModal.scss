@@ -1,0 +1,245 @@
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.animate-slide-up {
+    animation: slideUp 0.4s ease forwards;
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.3s ease forwards;
+}
+
+.animate-scale-in {
+    animation: scaleIn 0.3s ease forwards;
+}
+
+.gradient-orange {
+    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+}
+
+.gradient-green {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.gradient-purple {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.gradient-pink {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.text-transparent {
+    color: transparent;
+}
+
+.bg-clip-text {
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+
+.registration-modal {
+    .modal-content {
+        border-radius: 1.5rem; // rounded-3xl
+        border: none;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); // shadow-2xl
+        overflow: hidden;
+    }
+
+    .modal-body {
+        padding: 0;
+    }
+
+
+    .calendar-day {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        max-width: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-weight: 600;
+        position: relative;
+
+        &:not(.disabled):not(.other-month):not(.booked):hover {
+            background-color: #fef3c7;
+            transform: scale(1.1);
+        }
+
+        &.selected {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            transform: scale(1.15);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        &.disabled {
+            color: #d1d5db;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        &.booked {
+            background-color: #fee2e2;
+            color: #dc2626;
+            cursor: not-allowed;
+            pointer-events: none;
+            font-weight: 700;
+            border: 2px solid #fca5a5;
+        }
+
+        &.no-menu {
+            background-color: #fef3c7; // Vàng nhạt thay vì xám
+            color: #92400e; // Nâu đậm thay vì xám
+            cursor: pointer; // Cho phép click
+            pointer-events: auto; // Cho phép tương tác
+            opacity: 0.85; // Giảm opacity nhẹ để phân biệt
+            border: 1px dashed #f59e0b; // Viền nét đứt màu vàng
+            
+            &:hover {
+                background-color: #fde68a;
+                transform: scale(1.05);
+            }
+        }
+
+        &.has-regular {
+            border: 2px solid #fca5a5;
+        }
+
+        &.has-guest {
+            border: 2px solid #93c5fd;
+        }
+
+        &.other-month {
+            color: #d1d5db;
+        }
+
+        &.today {
+            border: 2px solid #ff6b35;
+            font-weight: 700;
+        }
+
+        .booking-indicator {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            font-size: 8px;
+            font-weight: 700;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+
+            &.regular-indicator {
+                background-color: #dc2626;
+            }
+
+            &.guest-indicator {
+                background-color: #2563eb;
+            }
+        }
+    }
+
+    .type-card {
+        cursor: pointer;
+        transition: all 0.3s;
+        border: 3px solid #e5e7eb;
+
+        &:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        &.selected {
+            border-color: #ff6b35;
+            background: linear-gradient(to bottom right, #fff7ed, #fed7aa);
+        }
+    }
+
+    .dish-option {
+        cursor: pointer;
+        transition: all 0.2s;
+        border: 2px solid #e5e7eb;
+
+        &:hover {
+            border-color: #ff6b35;
+            background-color: #fff7ed;
+            transform: translateX(5px);
+        }
+
+        &.selected {
+            border-color: #ff6b35;
+            background: linear-gradient(to right, #fff7ed, #ffedd5);
+        }
+    }
+
+    .rounded-xl {
+        border-radius: 0.75rem;
+    }
+
+    .rounded-2xl {
+        border-radius: 1rem;
+    }
+
+    .rounded-3xl {
+        border-radius: 1.5rem;
+    }
+
+    .shadow-sm {
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    }
+
+    .shadow-md {
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .shadow-lg {
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .shadow-xl {
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    .border-3 {
+        border-width: 3px;
+    }
+}

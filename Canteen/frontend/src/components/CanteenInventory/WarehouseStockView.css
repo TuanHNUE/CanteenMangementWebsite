@@ -1,0 +1,107 @@
+.warehouse-stock-view {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stock-header {
+    border-left: 4px solid #556ee6;
+}
+
+/* Make w-sm-auto actually work (bootstrap doesn't have it by default) */
+@media (min-width: 576px) {
+    .warehouse-stock-view .w-sm-auto {
+        width: auto !important;
+    }
+}
+
+/* Responsive mobile layout */
+@media (max-width: 768px) {
+    .warehouse-stock-view .table-responsive {
+        border: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+    }
+
+    .warehouse-stock-view .stock-table {
+        display: block;
+    }
+
+    .warehouse-stock-view .stock-table thead {
+        display: none;
+    }
+
+    .warehouse-stock-view .stock-table tbody {
+        display: block;
+    }
+
+    .warehouse-stock-view .stock-table tbody tr {
+        display: flex;
+        flex-direction: column;
+        background: #fff;
+        border-radius: 12px;
+        margin-bottom: 1rem;
+        padding: 1rem;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        border: 1px solid #eff2f7;
+    }
+
+    .warehouse-stock-view .stock-table tbody tr td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem 0;
+        border: none;
+        text-align: right;
+    }
+
+    .warehouse-stock-view .stock-table tbody tr td::before {
+        content: attr(data-label);
+        float: left;
+        font-weight: 600;
+        color: #495057;
+        font-size: 0.85rem;
+        margin-right: 1rem;
+    }
+
+    .warehouse-stock-view .stock-table tbody tr td:first-child {
+        font-size: 1.05rem;
+        border-bottom: 1px solid #eff2f7;
+        padding-bottom: 0.75rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .warehouse-stock-view .stock-table tbody tr td:last-child {
+        margin-top: 0.5rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid #eff2f7;
+    }
+
+    .stock-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+}
+
+/* Tablet and above */
+@media (min-width: 769px) {
+    .warehouse-stock-view .stock-table tbody tr {
+        transition: all 0.2s ease;
+    }
+
+    .warehouse-stock-view .stock-table tbody tr:hover {
+        background-color: #f8f9fa;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
+}

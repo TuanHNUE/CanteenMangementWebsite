@@ -1,0 +1,191 @@
+.booking-request-list {
+    .section-title {
+        font-size: 1.5rem;
+        font-weight: normal;
+        color: #1e293b;
+        display: flex;
+        align-items: center;
+    }
+
+    .filter-select {
+        font-weight: 600;
+        border: 2px solid #e2e8f0;
+        border-radius: 0.5rem;
+
+        &:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
+        }
+    }
+}
+
+
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+
+    .empty-icon {
+        font-size: 4rem;
+        color: #cbd5e1;
+        margin-bottom: 1rem;
+    }
+
+    .empty-text {
+        color: #64748b;
+        font-weight: 600;
+        margin: 0;
+    }
+}
+
+.booking-cards {
+    display: grid;
+    gap: 1rem;
+}
+
+.booking-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+    border-left: 4px solid #cbd5e1;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    &.priority-high {
+        border-left-color: #ef4444;
+        background: linear-gradient(to right, #fef2f2 0%, white 10%);
+    }
+
+    &.priority-medium {
+        border-left-color: #f59e0b;
+        background: linear-gradient(to right, #fffbeb 0%, white 10%);
+    }
+
+    &.priority-low {
+        border-left-color: #10b981;
+        background: linear-gradient(to right, #f0fdf4 0%, white 10%);
+    }
+}
+
+.booking-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    .booking-badges {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    .booking-id {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #94a3b8;
+    }
+}
+
+.booking-card-content {
+    margin-bottom: 1rem;
+
+    .booking-title {
+        font-size: 1.125rem;
+        font-weight: 900;
+        color: #1e293b;
+        margin-bottom: 1rem;
+    }
+
+    .booking-details {
+        .detail-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+
+            .detail-icon {
+                font-size: 1.25rem;
+                color: #3b82f6;
+                flex-shrink: 0;
+                margin-top: 0.125rem;
+            }
+
+            .detail-label {
+                display: block;
+                font-size: 0.75rem;
+                font-weight: 600;
+                color: #64748b;
+                text-transform: uppercase;
+                letter-spacing: 0.025em;
+                margin-bottom: 0.125rem;
+            }
+
+            .detail-value {
+                font-size: 0.875rem;
+                font-weight: 700;
+                color: #1e293b;
+            }
+        }
+    }
+}
+
+.booking-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e2e8f0;
+
+    .btn {
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        transition: all 0.2s ease;
+
+        &:hover {
+            transform: translateY(-1px);
+        }
+    }
+
+    .assigned-info {
+        display: flex;
+        align-items: center;
+        font-size: 0.875rem;
+    }
+}
+
+// Responsive
+@media (max-width: 768px) {
+    .booking-card {
+        padding: 1rem;
+
+        .booking-card-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .booking-card-actions {
+            flex-direction: column;
+            align-items: stretch;
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    }
+
+    .booking-details {
+        .detail-item {
+            margin-bottom: 0.5rem;
+        }
+    }
+}

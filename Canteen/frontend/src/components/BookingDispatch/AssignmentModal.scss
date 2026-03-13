@@ -1,0 +1,312 @@
+.assignment-modal {
+    .modal-header {
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        color: white;
+        border-radius: 0.5rem 0.5rem 0 0;
+        font-weight: 900;
+        font-size: 1.125rem;
+    }
+
+    .modal-body {
+        padding: 1.5rem;
+    }
+
+    .modal-footer {
+        border-top: 2px solid #e2e8f0;
+        padding: 1rem 1.5rem;
+
+        .btn {
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+        }
+    }
+}
+
+
+.booking-info-card {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    border-left: 4px solid #3b82f6;
+
+    h5 {
+        font-size: 1rem;
+        font-weight: 900;
+        color: #1e40af;
+        margin-bottom: 1rem;
+    }
+
+    .info-item {
+        margin-bottom: 0.75rem;
+
+        label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            margin-bottom: 0.125rem;
+        }
+
+        span {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+    }
+}
+
+.selection-section {
+    .section-title {
+        font-size: 1rem;
+        font-weight: 900;
+        color: #1e293b;
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .search-input {
+        border: 2px solid #e2e8f0;
+        border-radius: 0.5rem;
+        padding: 0.625rem 1rem;
+        font-weight: 600;
+
+        &:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
+        }
+    }
+}
+
+
+.selection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 0.25rem;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: #f1f5f9;
+        border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 3px;
+
+        &:hover {
+            background: #94a3b8;
+        }
+    }
+}
+
+.selection-card {
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+
+    &:hover {
+        border-color: #3b82f6;
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+        transform: translateY(-2px);
+    }
+
+    &.selected {
+        border-color: #3b82f6;
+        background: linear-gradient(135deg, #eff6ff 0%, white 100%);
+        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+
+        .card-header {
+            .card-icon {
+                color: #3b82f6;
+            }
+        }
+    }
+
+    .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 0.75rem;
+
+        .card-icon {
+            font-size: 2rem;
+            color: #94a3b8;
+            transition: color 0.2s ease;
+        }
+
+        .check-icon {
+            font-size: 1.5rem;
+            color: #3b82f6;
+            animation: scaleIn 0.2s ease;
+        }
+    }
+
+    .vehicle-name,
+    .driver-name {
+        font-size: 0.875rem;
+        font-weight: 900;
+        color: #1e293b;
+        margin-bottom: 0.25rem;
+    }
+
+    .vehicle-plate,
+    .driver-phone {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #64748b;
+        margin-bottom: 0.5rem;
+    }
+
+    .vehicle-details,
+    .driver-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        margin-top: 0.5rem;
+
+        .badge {
+            font-size: 0.625rem;
+            font-weight: 700;
+            padding: 0.25rem 0.5rem;
+        }
+    }
+
+    .driver-rating {
+        font-size: 0.875rem;
+        color: #f59e0b;
+
+        span {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #64748b;
+        }
+    }
+}
+
+.selection-card.disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    position: relative;
+
+    &:hover {
+        transform: none;
+        box-shadow: none;
+        border-color: #e2e8f0;
+    }
+
+    .disabled-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: rgba(239, 68, 68, 0.1);
+        padding: 0.25rem 0.5rem;
+        font-size: 0.65rem;
+        font-weight: 700;
+        color: #dc2626;
+        border-radius: 0.75rem 0.75rem 0 0;
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+.loading-availability {
+    display: flex;
+    align-items: center;
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+    background: #f0f9ff;
+    border-radius: 0.5rem;
+    border: 1px solid #bae6fd;
+}
+
+.availability-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    .badge-available {
+        background: #dcfce7;
+        color: #16a34a;
+        padding: 0.125rem 0.5rem;
+        border-radius: 0.375rem;
+    }
+
+    .badge-busy {
+        background: #fee2e2;
+        color: #dc2626;
+        padding: 0.125rem 0.5rem;
+        border-radius: 0.375rem;
+    }
+}
+
+.empty-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 2rem;
+    color: #94a3b8;
+
+    i {
+        font-size: 3rem;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+    p {
+        font-weight: 600;
+        margin: 0;
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+@media (max-width: 768px) {
+    .selection-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 0.75rem;
+    }
+
+    .selection-card {
+        padding: 0.75rem;
+
+        .card-header {
+            .card-icon {
+                font-size: 1.5rem;
+            }
+
+            .check-icon {
+                font-size: 1.25rem;
+            }
+        }
+    }
+}
