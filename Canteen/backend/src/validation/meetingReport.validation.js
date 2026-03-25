@@ -28,20 +28,22 @@ const querySchema = z.object({
   roomId: z.string().trim().optional().nullable(),
   organizerId: z.string().trim().optional().nullable(),
   departmentId: z
-    .union([z.coerce.number().int(), z.literal(""), z.null(), z.undefined()])
+    .any()
     .transform((value) => {
       if (value === "" || value === null || value === undefined) return null;
-      return Number(value);
+      const num = Number(value);
+      return Number.isNaN(num) ? null : num;
     }),
   meetingType: z.string().trim().optional().nullable(),
   action: z.string().trim().optional().nullable(),
 
   building: z.string().trim().optional().nullable(),
   floor: z
-    .union([z.coerce.number().int(), z.literal(""), z.null(), z.undefined()])
+    .any()
     .transform((value) => {
       if (value === "" || value === null || value === undefined) return null;
-      return Number(value);
+      const num = Number(value);
+      return Number.isNaN(num) ? null : num;
     }),
 
   severity: z.string().trim().optional().nullable(),

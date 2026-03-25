@@ -17,6 +17,9 @@ import reviewRouter from "./review.router.js";
 import carBookingRouter from "./carBooking.router.js";
 import driverRouter from "./driver.router.js";
 import vehicleRouter from "./vehicle.router.js";
+import meetingBookingRouter from "./meetingBooking.router.js";
+import meetingRoomRouter from "./meetingRoom.router.js";
+import meetingReportRouter from "./meetingReport.router.js";
 
 const router = Router();
 
@@ -38,5 +41,8 @@ router.use("/reviews", reviewRouter);
 router.use("/car-bookings", carBookingRouter);
 router.use("/drivers", driverRouter);
 router.use("/vehicles", vehicleRouter);
+router.use("/meeting-bookings", meetingBookingRouter);
+router.use("/meeting-rooms", meetingRoomRouter);
+router.use("/meeting-reports", meetingReportRouter);
 
 export default router;

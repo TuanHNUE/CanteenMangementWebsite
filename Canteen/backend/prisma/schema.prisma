@@ -106,6 +106,15 @@ enum ParticipantStatus {
   DECLINED
 }
 
+enum MeetingStatus {
+  PENDING    
+  APPROVED  
+  CONFIRMED 
+  REJECTED   
+  CANCELLED  
+  COMPLETED  
+}
+
 // ================= MODELS =================
 
 model Organization {
@@ -121,6 +130,7 @@ model Organization {
   defaultBankName     String?              @map("default_bank_name")
   defaultBankAccount  String?              @map("default_bank_account")
   defaultAccountName  String?              @map("default_account_name")
+  
   users               User[]
   menus               Menu[]
   departments         Department[]
@@ -131,6 +141,8 @@ model Organization {
   events              Event[]
   vehicles            Vehicle[]
   carBookings         CarBooking[]
+  meetingRooms        MeetingRoom[]
+  bookingApprovalPolicies BookingApprovalPolicy[]
 
   @@map("organizations")
 }
@@ -172,6 +184,7 @@ model User {
   joinDate         DateTime?          @map("join_date") @db.Date
   mobileVersion    String?            @map("mobile_version")
   lastOnline       DateTime?          @map("last_online")
+  
   user_permissions user_permissions[]
   bookings_user    bookings[]         @relation("bookings_user_idTousers")
   bookings_scanned bookings[]         @relation("bookings_scanned_byTousers")
@@ -188,7 +201,13 @@ model User {
   driverProfile    Driver?
   createdCarBookings CarBooking[]     @relation("CarBookingCreator")
   carBookingLogs    CarBookingLog[]
-  submittedRatings DriverRating[]
+  submittedRatings  DriverRating[]
+  meetingBookings   MeetingBooking[] 
+  bookingAuditLogs  BookingAuditLog[]
+  
+  // Quan hệ mới cho phần sự cố phòng họp
+  reportedIncidents MeetingIncident[] @relation("IncidentReporter")
+  handledIncidents  MeetingIncident[] @relation("IncidentHandler")
 
   @@map("users")
 }
@@ -201,6 +220,8 @@ model Role {
   role_permissions role_permissions[]
   subsidies        subsidies[]
   users            User[]
+  bookingRolePermission BookingRolePermission?
+  bookingPriorityRule   BookingPriorityRule?
 
   @@map("roles")
 }
@@ -220,6 +241,7 @@ model Department {
   createdAt      DateTime?      @default(now()) @map("created_at") @db.Timestamp(6)
   updatedAt      DateTime?      @updatedAt @map("updated_at")
   managerId      String?        @map("manager_id") @db.Uuid
+  
   parent         Department?    @relation("Tree", fields: [parentId], references: [id])
   children       Department[]   @relation("Tree")
   organization   Organization   @relation(fields: [orgId], references: [id])
@@ -270,6 +292,7 @@ model dishes {
   costPrice     Decimal?        @default(0) @map("cost_price") @db.Decimal(15, 2)
   image_url     String?
   is_active     Boolean?        @default(true)
+  
   booking_items booking_items[]
   dish_recipes  dish_recipes[]
   menu_items    MenuItem[]
@@ -330,6 +353,7 @@ model Ingredient {
   updatedAt     DateTime                     @updatedAt @map("updated_at")
   createdAt     DateTime?                    @default(now()) @map("created_at")
   deletedAt     DateTime?                    @map("deleted_at")
+  
   dish_recipes  dish_recipes[]
   inventories   Inventory[]
   batches       InventoryBatch[]
@@ -408,9 +432,10 @@ model bookings {
   scanned_at       DateTime?      @db.Timestamp(6)
   scanned_by       String?        @db.Uuid
   transaction_id   String?        @map("transaction_id") @db.Uuid
-  transaction      transactions?  @relation(fields: [transaction_id], references: [id])
   amount           Decimal?       @default(0) @db.Decimal(15, 2)
   created_at       DateTime?      @default(now()) @db.Timestamp(6)
+  
+  transaction      transactions?  @relation(fields: [transaction_id], references: [id])
   booking_items    booking_items[]
   shifts           shifts?        @relation(fields: [shift_id], references: [id])
   scannedBy        User?          @relation("bookings_scanned_byTousers", fields: [scanned_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
@@ -425,6 +450,7 @@ model booking_items {
   dish_id    Int?
   quantity   Int?      @default(1)
   unit_price Decimal?  @default(0) @db.Decimal(15, 2)
+  
   bookings   bookings? @relation(fields: [booking_id], references: [id], onDelete: Cascade)
   dishes     dishes?   @relation(fields: [dish_id], references: [id])
 }
@@ -457,6 +483,7 @@ model transactions {
   evidence_url     String?
   created_by       String?                 @db.Uuid
   created_at       DateTime?               @default(now()) @db.Timestamp(6)
+  
   users            User?                   @relation(fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
   wallets          wallets?                @relation(fields: [wallet_id], references: [user_id], onDelete: NoAction, onUpdate: NoAction)
   bookings         bookings[]
@@ -483,13 +510,14 @@ model Warehouse {
   status         String                 @default("active") @db.VarChar(20)
   type           WarehouseType          @default(AMBIENT)
   departmentId   Int?                   @map("department_id")
-  department     Department?            @relation(fields: [departmentId], references: [id])
   accountantId   String?                @map("accountant_id") @db.Uuid
-  accountant     User?                  @relation("WarehouseAccountant", fields: [accountantId], references: [id])
   orgId          Int                    @map("org_id")
-  organization   Organization           @relation(fields: [orgId], references: [id])
   createdAt      DateTime               @default(now()) @map("created_at")
   updatedAt      DateTime               @updatedAt @map("updated_at")
+  
+  department     Department?            @relation(fields: [departmentId], references: [id])
+  accountant     User?                  @relation("WarehouseAccountant", fields: [accountantId], references: [id])
+  organization   Organization           @relation(fields: [orgId], references: [id])
   inventories    Inventory[]
   batches        InventoryBatch[]
   transactions   InventoryTransaction[]
@@ -528,7 +556,6 @@ model InventoryTransaction {
   id              String                       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   code            String                       @unique
   warehouseId     Int                          @map("warehouse_id")
-  warehouse       Warehouse                    @relation(fields: [warehouseId], references: [id])
   supplierName    String?                      @map("supplier_name") @db.VarChar(150)
   supplierPhone   String?                      @map("supplier_phone") @db.VarChar(20)
   totalAmount     Decimal?                     @default(0) @map("total_amount") @db.Decimal(15, 2)
@@ -536,6 +563,8 @@ model InventoryTransaction {
   status          String                       @default("COMPLETED")
   description     String?
   transactionDate DateTime                     @default(now()) @map("transaction_date")
+  
+  warehouse       Warehouse                    @relation(fields: [warehouseId], references: [id])
   details         InventoryTransactionDetail[]
 
   @@map("inventory_transactions")
@@ -547,6 +576,7 @@ model InventoryTransactionDetail {
   ingredientId  Int                  @map("ingredient_id")
   quantity      Decimal              @db.Decimal(15, 2)
   price         Decimal              @default(0) @db.Decimal(15, 2)
+  
   transaction   InventoryTransaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
   ingredient    Ingredient           @relation(fields: [ingredientId], references: [id])
 
@@ -567,6 +597,7 @@ model Event {
   createdBy    String?            @map("created_by") @db.Uuid
   createdAt    DateTime           @default(now()) @map("created_at")
   updatedAt    DateTime           @updatedAt @map("updated_at")
+  
   organization Organization       @relation(fields: [orgId], references: [id])
   creator      User?              @relation("EventCreator", fields: [createdBy], references: [id])
   participants EventParticipant[]
@@ -580,6 +611,7 @@ model EventParticipant {
   status      ParticipantStatus @default(INVITED)
   note        String?
   respondedAt DateTime?         @map("responded_at")
+  
   event       Event             @relation(fields: [eventId], references: [id], onDelete: Cascade)
   user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -605,11 +637,12 @@ model Vehicle {
   status              VehicleStatus  @default(AVAILABLE)
   currentLocation     String?        @map("current_location")
   groupId             Int?           @map("group_id")
-  group               VehicleGroup?  @relation(fields: [groupId], references: [id])
   isActive            Boolean        @default(true) @map("is_active")
   deletedAt           DateTime?      @map("deleted_at")
   createdAt           DateTime       @default(now()) @map("created_at")
   updatedAt           DateTime       @updatedAt @map("updated_at")
+  
+  group               VehicleGroup?  @relation(fields: [groupId], references: [id])
   organization        Organization   @relation(fields: [orgId], references: [id])
   bookings            CarBooking[]
   documents           VehicleDocument[]
@@ -634,7 +667,6 @@ model VehicleDocument {
   id        Int       @id @default(autoincrement())
   orgId     Int       @map("org_id")
   vehicleId Int       @map("vehicle_id")
-  vehicle   Vehicle   @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
   docType   String    @map("doc_type") @db.VarChar(50)
   title     String?   @db.VarChar(200)
   fileKey   String    @map("file_key") @db.VarChar(255)
@@ -643,6 +675,8 @@ model VehicleDocument {
   expiryDate DateTime? @map("expiry_date") @db.Date
   note      String?   @db.Text
   createdAt DateTime  @default(now()) @map("created_at")
+
+  vehicle   Vehicle   @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
 
   @@map("vehicle_documents")
 }
@@ -657,6 +691,7 @@ model Driver {
   rating            Decimal?     @default(5.0) @db.Decimal(2, 1)
   tripCount         Int          @default(0) @map("trip_count")
   status            DriverStatus @default(AVAILABLE)
+  
   user              User         @relation(fields: [userId], references: [id])
   bookings          CarBooking[]
   ratings           DriverRating[]
@@ -686,6 +721,7 @@ model CarBooking {
   incidentDetail  String?          @map("incident_detail")
   createdAt       DateTime         @default(now()) @map("created_at")
   updatedAt       DateTime         @updatedAt @map("updated_at")
+  
   organization    Organization     @relation(fields: [orgId], references: [id])
   creator         User             @relation("CarBookingCreator", fields: [userId], references: [id])
   vehicle         Vehicle?         @relation(fields: [vehicleId], references: [id])
@@ -704,6 +740,7 @@ model CarBookingLog {
   action    String
   detail    String?
   timestamp DateTime   @default(now())
+  
   booking   CarBooking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
   actor     User       @relation(fields: [actorId], references: [id])
 
@@ -716,33 +753,180 @@ model CarBookingStop {
   address   String     @db.VarChar(255)
   order     Int
   note      String?    @db.VarChar(255)
+  
   booking   CarBooking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
 
   @@map("car_booking_stops")
 }
 
 model DriverRating {
-  id        Int      @id @default(autoincrement())
-  
-  bookingId String   @unique @map("booking_id") @db.Uuid
-  booking   CarBooking @relation(fields: [bookingId], references: [id])
-
-  driverId  Int      @map("driver_id")
-  driver    Driver   @relation(fields: [driverId], references: [id])
-
-  userId    String   @map("user_id") @db.Uuid 
-  user      User     @relation(fields: [userId], references: [id])
-
+  id                  Int      @id @default(autoincrement())
+  bookingId           String   @unique @map("booking_id") @db.Uuid
+  driverId            Int      @map("driver_id")
+  userId              String   @map("user_id") @db.Uuid 
   attitudeScore       Int      @map("attitude_score") 
   vehicleQualityScore Int      @map("vehicle_quality_score") 
   waitTimeScore       Int      @map("wait_time_score")       
   comfortScore        Int      @map("comfort_score")         
-
   score               Decimal  @db.Decimal(2, 1) 
-  
-  comment   String?  @db.Text 
-  
-  createdAt DateTime @default(now()) @map("created_at")
+  comment             String?  @db.Text 
+  createdAt           DateTime @default(now()) @map("created_at")
+
+  booking             CarBooking @relation(fields: [bookingId], references: [id])
+  driver              Driver   @relation(fields: [driverId], references: [id])
+  user                User     @relation(fields: [userId], references: [id])
 
   @@map("driver_ratings")
+}
+
+// ==========================================
+//  MODULE MEETING ROOM
+// ==========================================
+
+model MeetingRoom {
+  id          Int      @id @default(autoincrement())
+  orgId       Int      @map("org_id")
+  
+  roomCode    String   @unique @map("room_code") @db.VarChar(50)
+  roomName    String   @map("room_name") @db.VarChar(100)
+  capacity    Int      @default(10)
+  
+  building    String?  @db.VarChar(100)
+  floor       Int?
+  location    String?  @db.VarChar(255)
+  amenities   Json?    
+  
+  status      String   @default("AVAILABLE") @db.VarChar(50)
+  isActive    Boolean  @default(true) @map("is_active")
+
+  bookings    MeetingBookingRoom[]
+  incidents   MeetingIncident[] 
+  organization Organization @relation(fields: [orgId], references: [id])
+
+  @@map("meeting_rooms")
+}
+
+model MeetingIncident {
+  id           Int       @id @default(autoincrement())
+  roomId       Int       @map("room_id")
+  bookingId    String?   @map("booking_id") @db.Uuid
+  title        String    @db.VarChar(200)
+  description  String?   @db.Text
+  incidentType String    @map("incident_type") @db.VarChar(50)
+  severity     String    @db.VarChar(50)
+  status       String    @default("PENDING") @db.VarChar(50)
+  
+  reportedBy   String    @map("reported_by") @db.Uuid
+  handledBy    String?   @map("handled_by") @db.Uuid
+  
+  occurredAt   DateTime  @map("occurred_at") @db.Timestamp(6)
+  resolvedAt   DateTime? @map("resolved_at") @db.Timestamp(6)
+  
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  room         MeetingRoom    @relation(fields: [roomId], references: [id])
+  booking      MeetingBooking? @relation(fields: [bookingId], references: [id])
+  reporter     User           @relation("IncidentReporter", fields: [reportedBy], references: [id])
+  handler      User?          @relation("IncidentHandler", fields: [handledBy], references: [id])
+
+  @@map("meeting_incidents")
+}
+
+model MeetingBooking {
+  id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code             String   @unique @db.VarChar(20)
+  title            String   @db.VarChar(255)
+  description      String?  @db.Text
+  
+  startTime        DateTime @map("start_time") @db.Timestamp(6)
+  endTime          DateTime @map("end_time") @db.Timestamp(6)
+  
+  organizerId      String   @map("organizer_id") @db.Uuid
+  status           MeetingStatus @default(CONFIRMED)
+
+  priorityScore    Int @default(0) @map("priority_score")
+  participantCount Int @default(2) @map("participant_count")
+  
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  organizer        User     @relation(fields: [organizerId], references: [id])
+  rooms            MeetingBookingRoom[]
+  incidents        MeetingIncident[]
+
+  @@map("meeting_bookings")
+}
+
+model MeetingBookingRoom {
+  bookingId   String   @map("booking_id") @db.Uuid
+  roomId      Int      @map("room_id")
+
+  booking     MeetingBooking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  room        MeetingRoom    @relation(fields: [roomId], references: [id], onDelete: Restrict)
+
+  @@id([bookingId, roomId])
+  @@map("meeting_booking_rooms")
+}
+
+model BookingApprovalPolicy {
+  id                      Int      @id @default(autoincrement())
+  orgId                   Int      @map("org_id")
+  name                    String   @db.VarChar(100)
+  
+  isAutoApprove           Boolean  @default(false) @map("is_auto_approve")
+  requiresManagerApproval Boolean  @default(true) @map("requires_manager_approval")
+  
+  targetRoleId            Int?     @map("target_role_id")
+  targetRoomId            Int?     @map("target_room_id")
+
+  createdAt               DateTime @default(now()) @map("created_at")
+  updatedAt               DateTime @updatedAt @map("updated_at")
+
+  organization            Organization @relation(fields: [orgId], references: [id])
+
+  @@map("booking_approval_policies")
+}
+
+model BookingRolePermission {
+  id                Int      @id @default(autoincrement())
+  roleId            Int      @unique @map("role_id")
+  
+  canBook           Boolean  @default(true) @map("can_book")
+  canBypassApproval Boolean  @default(false) @map("can_bypass_approval")
+  canApproveOthers  Boolean  @default(false) @map("can_approve_others")
+  
+  maxAdvanceHours   Int?     @map("max_advance_hours")
+
+  role              Role     @relation(fields: [roleId], references: [id])
+
+  @@map("booking_role_permissions")
+}
+
+model BookingPriorityRule {
+  id                      Int      @id @default(autoincrement())
+  roleId                  Int      @unique @map("role_id")
+  priorityWeight          Int      @default(0) @map("priority_weight")
+  canPreemptLowerPriority Boolean  @default(false) @map("can_preempt_lower")
+
+  role                    Role     @relation(fields: [roleId], references: [id])
+
+  @@map("booking_priority_rules")
+}
+
+model BookingAuditLog {
+  id         Int      @id @default(autoincrement())
+  bookingId  String   @map("booking_id") @db.Uuid
+  actorId    String   @map("actor_id") @db.Uuid
+  
+  action     String   
+  oldStatus  String?  @map("old_status")
+  newStatus  String?  @map("new_status")
+  
+  payload    Json?    @db.JsonB
+  timestamp  DateTime @default(now())
+
+  actor      User     @relation(fields: [actorId], references: [id])
+
+  @@map("meeting_booking_audit_logs")
 }

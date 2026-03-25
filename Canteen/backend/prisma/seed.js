@@ -67,6 +67,17 @@ async function main() {
     // 0. CLEAN DATA 
     // ========================================================
     console.log("--> 0. Cleaning old data...");
+    await prisma.bookingAuditLog.deleteMany({});
+    
+    // [THÊM MỚI] Xóa dữ liệu Meeting Room để tránh lỗi khóa ngoại
+    await prisma.meetingIncident.deleteMany({});
+    await prisma.meetingBookingRoom.deleteMany({});
+    await prisma.meetingBooking.deleteMany({});
+    await prisma.meetingRoom.deleteMany({});
+
+    await prisma.bookingPriorityRule.deleteMany({});
+    await prisma.bookingRolePermission.deleteMany({});
+    await prisma.bookingApprovalPolicy.deleteMany({});
     await prisma.dishReview.deleteMany({});
     await prisma.review.deleteMany({});
     await prisma.eventParticipant.deleteMany({});
@@ -206,7 +217,12 @@ async function main() {
 
         const createdUser = await prisma.user.upsert({
             where: { username: finalUsername },
-            update: { departmentId: deptId, fullName: u.fullName, roleId: roleId },
+            update: { 
+                departmentId: deptId, 
+                fullName: u.fullName, 
+                roleId: roleId,
+                passwordHash: passwordHash // Tôi đã giữ lại dòng fix lỗi mật khẩu này cho bạn để chắc chắn đăng nhập được!
+            },
             create: {
                 username: finalUsername,
                 email: u.email,
@@ -424,6 +440,153 @@ async function main() {
             create: {
                 userId: user.id, licenseNumber: `GPLX-${d.username}`, licenseClass: d.license,
                 licenseExpiry: new Date("2028-05-10"), yearsOfExperience: d.exp, status: d.status
+            }
+        });
+    }
+
+    // ========================================================
+    // 11. CẤU HÌNH PHÊ DUYỆT & ƯU TIÊN 
+    // ========================================================
+    console.log("--> 11. Cấu hình Phê duyệt & Ưu tiên...");
+
+    const rolePermissions = [
+        { roleName: "ADMIN", canBook: true, canBypass: true, canApprove: true, maxHours: 720 }, 
+        { roleName: "SUPERVISOR", canBook: true, canBypass: true, canApprove: true, maxHours: 168 }, 
+        { roleName: "EMPLOYEE", canBook: true, canBypass: false, canApprove: false, maxHours: 48 }, 
+    ];
+
+    for (const rp of rolePermissions) {
+        const roleId = roles[rp.roleName];
+        if (roleId) {
+            await prisma.bookingRolePermission.create({
+                data: {
+                    roleId: roleId,
+                    canBook: rp.canBook,
+                    canBypassApproval: rp.canBypass,
+                    canApproveOthers: rp.canApprove,
+                    maxAdvanceHours: rp.maxHours
+                }
+            });
+        }
+    }
+
+    const priorityRules = [
+        { roleName: "ADMIN", weight: 100, preempt: true },      
+        { roleName: "SUPERVISOR", weight: 50, preempt: true }, 
+        { roleName: "EMPLOYEE", weight: 10, preempt: false },   
+    ];
+
+    for (const pr of priorityRules) {
+        const roleId = roles[pr.roleName];
+        if (roleId) {
+            await prisma.bookingPriorityRule.create({
+                data: {
+                    roleId: roleId,
+                    priorityWeight: pr.weight,
+                    canPreemptLowerPriority: pr.preempt
+                }
+            });
+        }
+    }
+
+    await prisma.bookingApprovalPolicy.createMany({
+        data: [
+            {
+                orgId: org.id,
+                name: "Chính sách mặc định (Cần duyệt)",
+                isAutoApprove: false,
+                requiresManagerApproval: true
+            },
+            {
+                orgId: org.id,
+                name: "Chính sách Ưu tiên Lãnh đạo (Tự động duyệt)",
+                isAutoApprove: true,
+                requiresManagerApproval: false,
+                targetRoleId: roles["ADMIN"] 
+            }
+        ]
+    });
+
+    // ========================================================
+    // 12. [THÊM MỚI] DỮ LIỆU PHÒNG HỌP (Khớp với UI Frontend)
+    // ========================================================
+    console.log("--> 12. Tạo Dữ liệu Phòng họp...");
+    const meetingRoomsData = [
+        {
+            roomCode: "RM-A",
+            roomName: "Phòng họp A - Sao Sáng",
+            capacity: 20,
+            building: "Tòa A",
+            floor: 3,
+            location: "Tầng 3, Tòa A",
+            amenities: ["Máy chiếu", "Bảng trắng", "TV/Màn hình", "Wifi", "Điều hòa"],
+            status: "AVAILABLE",
+            isActive: true
+        },
+        {
+            roomCode: "RM-B",
+            roomName: "Phòng họp B - Trăng Rằm",
+            capacity: 10,
+            building: "Tòa A",
+            floor: 2,
+            location: "Tầng 2, Tòa A",
+            amenities: ["Bảng trắng", "Wifi", "Điều hòa", "Micro"],
+            status: "AVAILABLE",
+            isActive: true
+        },
+        {
+            roomCode: "RM-C",
+            roomName: "Phòng họp C - Mây Trắng",
+            capacity: 8,
+            building: "Tòa B",
+            floor: 4,
+            location: "Tầng 4, Tòa B",
+            amenities: ["TV/Màn hình", "Wifi", "Điều hòa"],
+            status: "IN_USE", // Hiện màu xanh 'Đang sử dụng' trên UI
+            isActive: true
+        },
+        {
+            roomCode: "RM-D",
+            roomName: "Phòng hội thảo - Bầu Trời",
+            capacity: 50,
+            building: "Tòa A",
+            floor: 5,
+            location: "Tầng 5, Tòa A",
+            amenities: ["Máy chiếu", "Bảng trắng", "TV/Màn hình", "Điện thoại hội nghị", "Wifi", "Điều hòa", "Micro"],
+            status: "AVAILABLE",
+            isActive: true
+        },
+        {
+            roomCode: "RM-E",
+            roomName: "Phòng VIP - Ngân Hà",
+            capacity: 15,
+            building: "Tòa B",
+            floor: 1,
+            location: "Tầng 1, Tòa B",
+            amenities: ["Máy chiếu", "Wifi", "Điều hòa"],
+            status: "MAINTENANCE", // Hiện màu cam 'Bảo trì' trên UI
+            isActive: true
+        },
+        {
+            roomCode: "RM-F",
+            roomName: "Phòng dự phòng",
+            capacity: 12,
+            building: "Tòa C",
+            floor: 2,
+            location: "Tầng 2, Tòa C",
+            amenities: ["Bảng trắng", "Điều hòa"],
+            status: "UNAVAILABLE", // Hiện màu xám 'Ngưng hoạt động'
+            isActive: false
+        }
+    ];
+
+    for (const room of meetingRoomsData) {
+        await prisma.meetingRoom.upsert({
+            where: { roomCode: room.roomCode },
+            update: {},
+            create: {
+                orgId: org.id,
+                ...room
             }
         });
     }

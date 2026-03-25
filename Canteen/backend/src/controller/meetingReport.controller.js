@@ -58,8 +58,8 @@ const getBookingHistoryData = async (query) => {
   const binder = createBinder();
   let where = "WHERE 1=1";
 
-  where += ` AND al.action_time >= ${binder.bind(fromDate)}`;
-  where += ` AND al.action_time <= ${binder.bind(toDate)}`;
+  where += ` AND al.timestamp >= ${binder.bind(fromDate)}`;
+  where += ` AND al.timestamp <= ${binder.bind(toDate)}`;
 
   if (query.action) {
     where += ` AND al.action = ${binder.bind(query.action)}`;
@@ -70,11 +70,11 @@ const getBookingHistoryData = async (query) => {
   }
 
   if (query.departmentId !== null && query.departmentId !== undefined) {
-    where += ` AND b.department_id = ${binder.bind(query.departmentId)}`;
+    where += ` AND organizer.department_id = ${binder.bind(query.departmentId)}`;
   }
 
   if (query.meetingType) {
-    where += ` AND b.meeting_type = ${binder.bind(query.meetingType)}`;
+    // b.meeting_type not in schema, ignoring
   }
 
   if (query.roomId) {
@@ -110,6 +110,7 @@ const getBookingHistoryData = async (query) => {
     SELECT COUNT(DISTINCT al.id)::int AS total
     FROM meeting_booking_audit_logs al
     LEFT JOIN meeting_bookings b ON b.id = al.booking_id
+    LEFT JOIN users organizer ON organizer.id = b.organizer_id
     ${where}
   `;
 
@@ -125,26 +126,26 @@ const getBookingHistoryData = async (query) => {
       al.booking_id AS "bookingId",
       b.title AS "meetingTitle",
       al.action AS "action",
-      al.action_time AS "actionTime",
+      al.timestamp AS "actionTime",
       al.actor_id AS "actorId",
       actor.full_name AS "actorName",
       b.organizer_id AS "organizerId",
       organizer.full_name AS "organizerName",
-      b.department_id AS "departmentId",
+      organizer.department_id AS "departmentId",
       dept.name AS "departmentName",
-      b.meeting_type AS "meetingType",
+      NULL AS "meetingType",
       COALESCE(
         ARRAY_AGG(DISTINCT r.room_name) FILTER (WHERE r.room_name IS NOT NULL),
         '{}'
       ) AS "rooms",
-      al.old_value AS "oldValue",
-      al.new_value AS "newValue",
-      al.note AS "note"
+      al.old_status AS "oldValue",
+      al.new_status AS "newValue",
+      NULL AS "note"
     FROM meeting_booking_audit_logs al
     LEFT JOIN meeting_bookings b ON b.id = al.booking_id
     LEFT JOIN users actor ON actor.id = al.actor_id
     LEFT JOIN users organizer ON organizer.id = b.organizer_id
-    LEFT JOIN departments dept ON dept.id = b.department_id
+    LEFT JOIN departments dept ON dept.id = organizer.department_id
     LEFT JOIN meeting_booking_rooms br ON br.booking_id = b.id
     LEFT JOIN meeting_rooms r ON r.id = br.room_id
     ${where}
@@ -153,18 +154,16 @@ const getBookingHistoryData = async (query) => {
       al.booking_id,
       b.title,
       al.action,
-      al.action_time,
+      al.timestamp,
       al.actor_id,
       actor.full_name,
       b.organizer_id,
       organizer.full_name,
-      b.department_id,
+      organizer.department_id,
       dept.name,
-      b.meeting_type,
-      al.old_value,
-      al.new_value,
-      al.note
-    ORDER BY al.action_time DESC
+      al.old_status,
+      al.new_status
+    ORDER BY al.timestamp DESC
     LIMIT ${limitParam}
     OFFSET ${offsetParam}
   `;
@@ -198,12 +197,15 @@ const getMeetingRoomUsageData = async (query) => {
     where += ` AND b.organizer_id = ${binder.bind(query.organizerId)}`;
   }
 
+  // We add organizer join unconditionally in from clause to be safe
+  const organizerJoin = `LEFT JOIN users organizer ON organizer.id = b.organizer_id`;
+
   if (query.departmentId !== null && query.departmentId !== undefined) {
-    where += ` AND b.department_id = ${binder.bind(query.departmentId)}`;
+    where += ` AND organizer.department_id = ${binder.bind(query.departmentId)}`;
   }
 
   if (query.meetingType) {
-    where += ` AND b.meeting_type = ${binder.bind(query.meetingType)}`;
+    // schema does not support meeting_type, ignoring
   }
 
   if (query.roomId) {
@@ -258,7 +260,8 @@ const getMeetingRoomUsageData = async (query) => {
         COUNT(DISTINCT b.id)::int AS "bookingCount",
         ${usedHoursExpr} AS "usedHours"
       FROM meeting_bookings b
-      LEFT JOIN departments dept ON dept.id = b.department_id
+      ${organizerJoin}
+      LEFT JOIN departments dept ON dept.id = organizer.department_id
       ${where}
       GROUP BY dept.id, dept.name
       ORDER BY "usedHours" DESC, "bookingCount" DESC
@@ -279,7 +282,7 @@ const getMeetingRoomUsageData = async (query) => {
         COUNT(DISTINCT b.id)::int AS "bookingCount",
         ${usedHoursExpr} AS "usedHours"
       FROM meeting_bookings b
-      LEFT JOIN users organizer ON organizer.id = b.organizer_id
+      ${organizerJoin}
       ${where}
       GROUP BY organizer.id, organizer.full_name
       ORDER BY "usedHours" DESC, "bookingCount" DESC
@@ -295,13 +298,13 @@ const getMeetingRoomUsageData = async (query) => {
   if (query.groupBy === "meetingType") {
     const sql = `
       SELECT
-        COALESCE(b.meeting_type, 'UNKNOWN') AS "key",
-        COALESCE(b.meeting_type, 'Chưa xác định') AS "label",
+        'UNKNOWN' AS "key",
+        'Chưa xác định' AS "label",
         COUNT(DISTINCT b.id)::int AS "bookingCount",
         ${usedHoursExpr} AS "usedHours"
       FROM meeting_bookings b
+      ${organizerJoin}
       ${where}
-      GROUP BY b.meeting_type
       ORDER BY "usedHours" DESC, "bookingCount" DESC
     `;
     const rows = await prisma.$queryRawUnsafe(sql, ...binder.values);
@@ -333,6 +336,7 @@ const getMeetingRoomUsageData = async (query) => {
       COUNT(DISTINCT b.id)::int AS "bookingCount",
       ${usedHoursExpr} AS "usedHours"
     FROM meeting_bookings b
+    ${organizerJoin}
     ${where}
     GROUP BY DATE_TRUNC('${bucket}', b.start_time)
     ORDER BY DATE_TRUNC('${bucket}', b.start_time) ASC
@@ -585,6 +589,7 @@ export const getBookingHistory = async (req, res) => {
       pagination: result.pagination,
     });
   } catch (e) {
+    console.error("DEBUG ERROR in getBookingHistory:", e);
     return res.status(400).json({ success: false, message: e.message });
   }
 };
@@ -612,6 +617,7 @@ export const getMeetingRoomUsageReport = async (req, res) => {
       },
     });
   } catch (e) {
+    console.error("DEBUG ERROR in getMeetingRoomUsageReport:", e);
     return res.status(400).json({ success: false, message: e.message });
   }
 };
@@ -634,6 +640,7 @@ export const getMeetingRoomUtilizationReport = async (req, res) => {
       ...result,
     });
   } catch (e) {
+    console.error("DEBUG ERROR in getMeetingRoomUtilizationReport:", e);
     return res.status(400).json({ success: false, message: e.message });
   }
 };

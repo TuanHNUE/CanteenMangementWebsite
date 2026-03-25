@@ -1,0 +1,461 @@
+// Reports.scss
+// Styles for the Báo cáo & Thống kê page and all SystemReports components.
+// Uses the same design language as the rest of the system (Bootstrap + SCSS).
+
+// ─── Variables (match project palette) ───────────────────────────────────────
+$primary:    #3b82f6;
+$success:    #10b981;
+$warning:    #f59e0b;
+$danger:     #ef4444;
+$info:       #ec4899;
+$secondary:  #6b7280;
+$bg-text-muted: #9ca3af;
+$border-col: #e5e7eb;
+$bar-h:      6px;
+$radius-sm:  6px;
+$radius:     10px;
+$radius-lg:  14px;
+
+// ─── Page layout ─────────────────────────────────────────────────────────────
+.reports-page {
+    min-height: 100%;
+    background: #f8fafd;
+
+    &__header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+    }
+
+    &__title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #111827;
+        margin: 0;
+    }
+
+    &__subtitle {
+        font-size: 0.8125rem;
+        color: $secondary;
+        margin: 0.25rem 0 0;
+    }
+}
+
+.reports-export-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+// ─── Tabs ─────────────────────────────────────────────────────────────────────
+.reports-tabs {
+    margin-bottom: 0;
+    border-bottom: 2px solid $border-col;
+
+    .nav-link {
+        color: $secondary;
+        font-size: 0.875rem;
+        font-weight: 500;
+        padding: 0.625rem 1rem;
+        border: none;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -2px;
+        transition: color 0.2s, border-color 0.2s;
+        border-radius: 0;
+        white-space: nowrap;
+
+        i { font-size: 1rem; }
+
+        &:hover {
+            color: $primary;
+            border-bottom-color: lighten($primary, 30%);
+        }
+
+        &.active {
+            color: $primary;
+            border-bottom-color: $primary;
+            background: transparent;
+            font-weight: 600;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .nav-link {
+            padding: 0.5rem 0.75rem;
+            font-size: 0.8125rem;
+        }
+    }
+}
+
+// ─── Filter card ──────────────────────────────────────────────────────────────
+.filter-card {
+    border: 1px solid $border-col;
+    border-radius: $radius;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    margin-top: 1.25rem;
+
+    &__label {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+}
+
+.filter-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: $secondary;
+    margin-bottom: 0.25rem;
+}
+
+.reports-filters {
+    .form-control-sm,
+    .form-select-sm {
+        font-size: 0.8125rem;
+    }
+}
+
+// ─── Tab content ──────────────────────────────────────────────────────────────
+.reports-tab-content {
+    margin-top: 1.25rem;
+}
+
+// ─── Section card ─────────────────────────────────────────────────────────────
+.section-card {
+    border: 1px solid $border-col;
+    border-radius: $radius-lg;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+
+    &__header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+    }
+
+    &__title {
+        font-size: 0.9375rem;
+        font-weight: 700;
+        color: #111827;
+        margin: 0;
+    }
+
+    &__subtitle {
+        font-size: 0.75rem;
+        color: $secondary;
+        margin: 0.2rem 0 0;
+    }
+
+    &__actions {
+        flex-shrink: 0;
+    }
+}
+
+// ─── Two-column layout (Top Rooms + Top Depts) ────────────────────────────────
+.reports-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+
+    @media (max-width: 900px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+// ─── Tables ───────────────────────────────────────────────────────────────────
+.table-responsive-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 0.5rem;
+
+    // ensure the table doesn't stretch the card on small screens
+    min-width: 0;
+}
+
+.reports-table {
+    font-size: 0.8125rem;
+    color: #374151;
+    margin-bottom: 0;
+    white-space: nowrap;
+
+    thead th {
+        background: #f9fafb;
+        color: $secondary;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        border-bottom: 1px solid $border-col;
+        padding: 0.625rem 0.75rem;
+    }
+
+    tbody td {
+        padding: 0.6rem 0.75rem;
+        vertical-align: middle;
+        border-bottom: 1px solid #f3f4f6;
+    }
+
+    tbody tr:hover {
+        background: #fafbff;
+    }
+}
+
+// ─── Room / dept name cell ────────────────────────────────────────────────────
+.room-name-cell {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.col-room-name {
+    min-width: 180px;
+}
+
+// ─── Progress bars ────────────────────────────────────────────────────────────
+.progress-bar-track {
+    height: $bar-h;
+    background: #e5e7eb;
+    border-radius: 99px;
+    overflow: hidden;
+    min-width: 60px;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.4s ease;
+}
+
+.progress-bar-primary   { background: $primary; }
+.progress-bar-success   { background: $success; }
+.progress-bar-warning   { background: $warning; }
+.progress-bar-danger    { background: $danger; }
+.progress-bar-secondary { background: $secondary; }
+
+// ─── Frequency table cells ────────────────────────────────────────────────────
+.freq-cell {
+    min-width: 70px;
+    position: relative;
+    padding-bottom: 1rem !important;
+}
+
+.freq-number {
+    font-weight: 600;
+    color: $primary;
+}
+
+.freq-bar {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 3px;
+    background: $primary;
+    border-radius: 2px;
+    transition: width 0.3s;
+    min-width: 4px;
+}
+
+// ─── Utilization bar + label ─────────────────────────────────────────────────
+.util-bar-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.util-pct-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #374151;
+    min-width: 32px;
+    text-align: right;
+}
+
+// ─── Rank cell ────────────────────────────────────────────────────────────────
+.rank-cell {
+    .medal {
+        font-size: 1.125rem;
+    }
+    .rank-badge {
+        font-size: 0.75rem;
+        padding: 0.2rem 0.4rem;
+    }
+}
+
+// ─── Department dot ───────────────────────────────────────────────────────────
+.dept-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $success;
+    flex-shrink: 0;
+}
+
+// ─── Incident description truncation ─────────────────────────────────────────
+.incident-desc {
+    max-width: 260px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+// ─── Incidents filter bar ─────────────────────────────────────────────────────
+.incidents-filter-bar {
+    padding: 0.75rem;
+    background: #f9fafb;
+    border-radius: $radius-sm;
+    border: 1px solid $border-col;
+}
+
+// ─── Incident KPI mini-cards (incidents tab) ──────────────────────────────────
+.incident-kpi-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.incident-kpi-card {
+    flex: 1 1 140px;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    border-radius: $radius;
+    border: 1px solid $border-col;
+    background: white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+
+    i {
+        font-size: 1.5rem;
+        flex-shrink: 0;
+    }
+
+    > div {
+        display: flex;
+        flex-direction: column;
+    }
+
+    strong {
+        font-size: 1.375rem;
+        font-weight: 700;
+        line-height: 1.1;
+        color: #111827;
+    }
+
+    span {
+        font-size: 0.75rem;
+        color: $secondary;
+        font-weight: 500;
+    }
+
+    &.incident-kpi-total      { i { color: $secondary; } }
+    &.incident-kpi-open       { i { color: $danger; } }
+    &.incident-kpi-investigating { i { color: $warning; } }
+    &.incident-kpi-resolved   { i { color: $success; } }
+}
+
+// ─── Loading / empty states ───────────────────────────────────────────────────
+.reports-loading-overlay {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 200px;
+    color: $secondary;
+    font-size: 0.875rem;
+}
+
+.reports-loading {
+    display: flex;
+    align-items: center;
+    min-height: 80px;
+    color: $secondary;
+    font-size: 0.875rem;
+}
+
+.reports-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 100px;
+    color: $bg-text-muted;
+
+    i {
+        font-size: 2rem;
+    }
+
+    p {
+        margin: 0;
+        font-size: 0.875rem;
+    }
+}
+
+// ─── Responsive adjustments ───────────────────────────────────────────────────
+
+// Tablet
+@media (max-width: 768px) {
+    .reports-page {
+        &__title { font-size: 1.125rem; }
+
+        &__header {
+            flex-direction: column;
+            align-items: stretch;
+        }
+    }
+
+    .reports-export-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .incident-kpi-card {
+        flex: 1 1 120px;
+        padding: 0.75rem;
+
+        strong { font-size: 1.25rem; }
+        span   { font-size: 0.7rem; }
+        i      { font-size: 1.25rem; }
+    }
+
+    .reports-table {
+        font-size: 0.75rem;
+
+        thead th,
+        tbody td { padding: 0.5rem 0.625rem; }
+    }
+}
+
+// Mobile
+@media (max-width: 576px) {
+    .reports-page__title { font-size: 1rem; }
+
+    .section-card {
+        &__title { font-size: 0.875rem; }
+    }
+
+    .reports-tabs .nav-link {
+        padding: 0.5rem 0.625rem;
+        font-size: 0.75rem;
+
+        i { display: none; } // hide icons at very small screens
+    }
+
+    .incident-kpi-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+    }
+
+    .incident-desc {
+        max-width: 140px;
+    }
+}

@@ -1,8 +1,8 @@
 import React from 'react';
-import PlaceholderPage from '../../components/Common/PlaceholderPage';
+import ReportsAndStatistics from './Reports/ReportsAndStatistics';
 
 const Reports = () => {
-    return <PlaceholderPage title="Báo cáo & Thống kê" />;
+    return <ReportsAndStatistics />;
 };
 
 export default Reports;
